@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIMTEKS | PDF Studio</title><link rel="stylesheet" href="style.css"><script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script defer src="app.js"></script><script defer src="interface.js"></script></head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3v-8h18v8h-3M6 14h12v7H6zM17 12h1"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 16h7"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9l-3 11H3zM3 7V4h7l2 3h7v2"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-merge" viewBox="0 0 24 24"><path d="M5 3h10v14H5zM9 20h11V7h-2M8 8h4M10 6v4"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M8 8h8v8H8z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+<symbol id="i-cursor" viewBox="0 0 24 24"><path d="m5 3 15 11-7 1-3 6z"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 3-7L17 3l4 4L11 17zM7 13l4 4M3 22h18"/></symbol>
+<symbol id="i-highlight" viewBox="0 0 24 24"><path d="m5 15 10-10 5 5-10 10H5zM12 8l5 5M3 22h16"/></symbol>
+<symbol id="i-line" viewBox="0 0 24 24"><path d="m4 20 16-16"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="m4 20 16-16M10 4h10v10"/></symbol>
+<symbol id="i-rect" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx=".5"/></symbol>
+<symbol id="i-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 16l5-10 5 10M9 12h6"/></symbol>
+<symbol id="i-stamp" viewBox="0 0 24 24"><path d="M7 13c2-2 3-3 3-6a2 2 0 0 1 4 0c0 3 1 4 3 6h3v5H4v-5zM4 21h16"/></symbol>
+<symbol id="i-calibrate" viewBox="0 0 24 24"><path d="M3 16 16 3l5 5L8 21zM9 10l2 2M13 6l2 2M5 14l2 2"/></symbol>
+<symbol id="i-distance" viewBox="0 0 24 24"><path d="M3 5v14M21 5v14M3 12h18m-14-4-4 4 4 4m10-8 4 4-4 4"/></symbol>
+<symbol id="i-area" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM5 19 19 5M2 5h6m-3-3v6M16 19h6m-3-3v6"/></symbol>
+<symbol id="i-poly" viewBox="0 0 24 24"><path d="M4 5h9v6h7v8H4z"/><circle cx="4" cy="5" r="1.6" fill="currentColor"/><circle cx="13" cy="5" r="1.6" fill="currentColor"/><circle cx="13" cy="11" r="1.6" fill="currentColor"/><circle cx="20" cy="11" r="1.6" fill="currentColor"/><circle cx="20" cy="19" r="1.6" fill="currentColor"/><circle cx="4" cy="19" r="1.6" fill="currentColor"/></symbol>
+<symbol id="i-count" viewBox="0 0 24 24"><path d="M5 5v14M10 5v14M15 5v14M20 5v14M3 17 22 7"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h11a5 5 0 0 1 0 10h-4M10 4l-6 6 6 6"/></symbol>
+<symbol id="i-delete" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 10v7M14 10v7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 4v6h-6M20 10a8 8 0 1 0 0 5"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M9 4v16"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-5 4v-4H4zM8 8h8M8 12h5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M16 5V3H4v14h2"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 12M8 16 21 4M12 12h.1"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 4H5v17h14V4h-4M9 2h6v5H9zM8 13h8M8 16h8"/></symbol>
+<symbol id="i-paste-same" viewBox="0 0 24 24"><path d="M9 4H5v17h14V4h-4M9 2h6v5H9zM8 14h8M12 10v8"/><circle cx="12" cy="14" r="3"/></symbol></defs></svg>
+<header><div class="brand"><svg class="brand-logo" viewBox="65 0 690 800" role="img" aria-label="BIMTEKS, cubos isométricos de color verde, azul y naranja" xmlns="http://www.w3.org/2000/svg"><polygon points="71.5,473.5 173,532 173,648 71.5,589.5" fill="#9cc324"/><polygon points="173,532 274.5,473.5 274.5,589.5 173,648" fill="#0b5c0a"/><polygon points="173,415 274.5,473.5 173,532 71.5,473.5" fill="#639300"/><polygon points="539.5,473.5 641,532 641,648 539.5,589.5" fill="#ff8a13"/><polygon points="641,532 742.5,473.5 742.5,589.5 641,648" fill="#b84917"/><polygon points="641,415 742.5,473.5 641,532 539.5,473.5" fill="#e99805"/><polygon points="188.5,541.5 290,600 290,716 188.5,657.5" fill="#06adbc"/><polygon points="290,600 391.5,541.5 391.5,657.5 290,716" fill="#00485e"/><polygon points="290,483 391.5,541.5 290,600 188.5,541.5" fill="#008ca0"/><polygon points="422.5,406.5 524,465 524,581 422.5,522.5" fill="#ff8a13"/><polygon points="524,465 625.5,406.5 625.5,522.5 524,581" fill="#b84917"/><polygon points="524,348 625.5,406.5 524,465 422.5,406.5" fill="#e99805"/><polygon points="304.5,608.5 406,667 406,783 304.5,724.5" fill="#9cc324"/><polygon points="406,667 507.5,608.5 507.5,724.5 406,783" fill="#0b5c0a"/><polygon points="406,550 507.5,608.5 406,667 304.5,608.5" fill="#639300"/><polygon points="304.5,473.5 406,532 406,648 304.5,589.5" fill="#ff8a13"/><polygon points="406,532 507.5,473.5 507.5,589.5 406,648" fill="#b84917"/><polygon points="406,415 507.5,473.5 406,532 304.5,473.5" fill="#e99805"/><polygon points="188.5,406.5 290,465 290,581 188.5,522.5" fill="#06adbc"/><polygon points="290,465 391.5,406.5 391.5,522.5 290,581" fill="#00485e"/><polygon points="290,348 391.5,406.5 290,465 188.5,406.5" fill="#008ca0"/><polygon points="304.5,69.5 406,128 406,244 304.5,185.5" fill="#9cc324"/><polygon points="406,128 507.5,69.5 507.5,185.5 406,244" fill="#0b5c0a"/><polygon points="406,11 507.5,69.5 406,128 304.5,69.5" fill="#639300"/><polygon points="188.5,137.5 290,196 290,312 188.5,253.5" fill="#9cc324"/><polygon points="290,196 391.5,137.5 391.5,253.5 290,312" fill="#0b5c0a"/><polygon points="290,79 391.5,137.5 290,196 188.5,137.5" fill="#639300"/><polygon points="304.5,203.5 406,262 406,378 304.5,319.5" fill="#9cc324"/><polygon points="406,262 507.5,203.5 507.5,319.5 406,378" fill="#0b5c0a"/><polygon points="406,145 507.5,203.5 406,262 304.5,203.5" fill="#639300"/><polygon points="539.5,203.5 641,262 641,378 539.5,319.5" fill="#ff8a13"/><polygon points="641,262 742.5,203.5 742.5,319.5 641,378" fill="#b84917"/><polygon points="641,145 742.5,203.5 641,262 539.5,203.5" fill="#e99805"/><polygon points="71.5,203.5 173,262 173,378 71.5,319.5" fill="#06adbc"/><polygon points="173,262 274.5,203.5 274.5,319.5 173,378" fill="#00485e"/><polygon points="173,145 274.5,203.5 173,262 71.5,203.5" fill="#008ca0"/><polygon points="422.5,271.5 524,330 524,446 422.5,387.5" fill="#ff8a13"/><polygon points="524,330 625.5,271.5 625.5,387.5 524,446" fill="#b84917"/><polygon points="524,213 625.5,271.5 524,330 422.5,271.5" fill="#e99805"/><polygon points="188.5,271.5 290,330 290,446 188.5,387.5" fill="#06adbc"/><polygon points="290,330 391.5,271.5 391.5,387.5 290,446" fill="#00485e"/><polygon points="290,213 391.5,271.5 290,330 188.5,271.5" fill="#008ca0"/><polygon points="304.5,339.5 406,398 406,514 304.5,455.5" fill="#06adbc"/><polygon points="406,398 507.5,339.5 507.5,455.5 406,514" fill="#00485e"/><polygon points="406,281 507.5,339.5 406,398 304.5,339.5" fill="#008ca0"/></svg><div><b>BIMTEKS</b><small>PDF STUDIO</small></div></div><div class="header-file"><svg class="icon"><use href="#i-file"/></svg><div><span id="docTitle">Sin documento</span><small id="docInfo">Espacio de trabajo local</small></div></div><div class="header-actions"><button id="open"><svg class="icon"><use href="#i-open"/></svg><span>Abrir</span></button><button id="openProject" title="Abrir proyecto editable"><svg class="icon"><use href="#i-open"/></svg><span>Abrir proyecto</span></button><button id="saveProject" title="Guardar proyecto editable" disabled><svg class="icon"><use href="#i-download"/></svg><span>Guardar proyecto</span></button><button id="merge" disabled><svg class="icon"><use href="#i-merge"/></svg><span>Unir PDF</span></button><button class="accent" id="save" disabled><svg class="icon"><use href="#i-download"/></svg><span>Exportar PDF</span></button><button id="helpOpen" aria-label="Abrir manual de usuario" title="Manual de usuario (F1)" class="help-launch"><svg class="icon"><use href="#i-help"/></svg><span>Ayuda</span></button></div><input type="file" accept="application/pdf,.pdf" multiple hidden id="file"><input type="file" accept=".bimteks-pdf,.json,application/json" hidden id="projectFile"></header>
+<nav><div class="nav-group"><button id="togglePages" class="nav-icon" title="Mostrar u ocultar explorador"><svg class="icon"><use href="#i-panel"/></svg></button><span class="nav-divider"></span><button class="tab active" data-panel="pages"><svg class="icon"><use href="#i-file"/></svg><span>Páginas</span></button><button class="tab" data-panel="notes"><svg class="icon"><use href="#i-note"/></svg><span>Observaciones</span></button></div><div class="nav-group center"><button id="prev" title="Página anterior"><svg class="icon"><use href="#i-left"/></svg></button><span id="pageCounter">0 / 0</span><button id="next" title="Página siguiente"><svg class="icon"><use href="#i-right"/></svg></button><span class="nav-divider"></span><button id="minus" title="Alejar (rueda hacia abajo)"><svg class="icon"><use href="#i-minus"/></svg></button><span id="zoomLevel">100%</span><button id="plus" title="Acercar (rueda hacia arriba)"><svg class="icon"><use href="#i-plus"/></svg></button><button id="fit" title="Ajustar página"><svg class="icon"><use href="#i-fit"/></svg></button></div><div class="nav-group search"><input id="search" placeholder="Buscar en documento" aria-label="Buscar texto"><button id="find" title="Buscar"><svg class="icon"><use href="#i-search"/></svg></button></div></nav>
+<main id="workspace"><aside class="sidebar"><section id="pagesPanel"><div class="side-head"><div><h2>Explorador</h2><small id="pagesCount">0 páginas</small></div><button id="addPage" title="Agregar PDF" aria-label="Agregar PDF"><svg class="icon"><use href="#i-plus"/></svg></button></div><div id="thumbs"></div><div class="page-actions"><button id="up" title="Mover antes" aria-label="Mover antes"><svg class="icon"><use href="#i-up"/></svg></button><button id="down" title="Mover después" aria-label="Mover después"><svg class="icon"><use href="#i-down"/></svg></button><button id="rotate" title="Rotar página" aria-label="Rotar página"><svg class="icon"><use href="#i-rotate"/></svg></button><button id="remove" title="Eliminar página" aria-label="Eliminar página"><svg class="icon"><use href="#i-delete"/></svg></button><button id="extract" title="Extraer página" aria-label="Extraer página"><svg class="icon"><use href="#i-download"/></svg></button></div></section><section id="notesPanel" hidden><div class="side-head"><div><h2>Observaciones</h2><small>Marcas del documento</small></div><button id="csv" title="Exportar CSV" aria-label="Exportar CSV"><svg class="icon"><use href="#i-download"/></svg></button></div><div id="notesList"></div></section></aside>
+<section class="viewer"><div class="workspace-top"><div><span class="mode-dot"></span><span id="modeLabel">LECTURA</span></div><span id="pageSize">—</span></div><div id="scroll"><div id="empty" class="empty"><div class="empty-illustration"><div class="paper-sample back"></div><div class="paper-sample front"><svg viewBox="0 0 150 175"><path d="M17 18h116v137H17zM17 78h116M78 18v60M55 78v77M90 78v77" fill="none" stroke="#666" stroke-width="2"/><path d="M23 25h47v45H23zM97 93h29v45H97zM24 94h24v42H24z" fill="#e1e6e7" stroke="#a5adb1"/><circle cx="79" cy="78" r="15" stroke="#be4c36" stroke-width="2" fill="none"/><path d="M90 66l26-18h27M17 165h116M17 159v12M133 159v12" stroke="#be4c36" fill="none"/><text x="74" y="174" font-size="8" fill="#b54d3b" text-anchor="middle">8,00 m</text></svg></div></div><h1>Abrí un documento PDF</h1><p>Revisá planos, dibujá anotaciones y medí superficies sin modificar el archivo original.</p><div id="draftBox" class="draft-box" hidden><strong>Hay un trabajo sin terminar</strong><span id="draftInfo"></span><div><button id="draftRestore">Recuperar</button><button id="draftDiscard">Borrar</button></div></div><button class="accent" id="emptyOpen"><svg class="icon"><use href="#i-open"/></svg> Seleccionar PDF</button><button class="demo" id="demo">Probar plano de ejemplo</button><small>o arrastrá un archivo al área de trabajo</small></div><div id="paper" hidden><canvas id="pdfCanvas"></canvas><canvas id="overlay"></canvas></div></div><div class="status"><span id="status" role="status">Listo · ningún archivo cargado</span><span id="measureStatus">Sin escala</span><span id="saveState" class="save-state"></span><button id="legalOpen" class="legal-link" title="Términos, privacidad y licencias">Legal y privacidad</button></div></section>
+<aside class="tools" aria-label="Herramientas gráficas"><div class="toolgroup"><button data-tool="select" class="selected" aria-label="Seleccionar" data-tip="Seleccionar"><svg class="icon"><use href="#i-cursor"/></svg></button><button data-tool="text" aria-label="Texto o nota" data-tip="Texto / nota"><svg class="icon"><use href="#i-text"/></svg></button><button data-tool="pen" aria-label="Dibujo libre" data-tip="Dibujo libre"><svg class="icon"><use href="#i-pen"/></svg></button><button data-tool="highlight" aria-label="Resaltar" data-tip="Resaltar"><svg class="icon highlight"><use href="#i-highlight"/></svg></button><button data-tool="stamp" aria-label="Sello" data-tip="Sello"><svg class="icon"><use href="#i-stamp"/></svg></button></div><div class="toolgroup"><button data-tool="line" aria-label="Línea" data-tip="Línea"><svg class="icon"><use href="#i-line"/></svg></button><button data-tool="arrow" aria-label="Flecha" data-tip="Flecha"><svg class="icon"><use href="#i-arrow"/></svg></button><button data-tool="rect" aria-label="Rectángulo" data-tip="Rectángulo"><svg class="icon"><use href="#i-rect"/></svg></button><button data-tool="ellipse" aria-label="Elipse" data-tip="Elipse"><svg class="icon"><use href="#i-ellipse"/></svg></button></div><div class="toolgroup measure"><button data-tool="calibrate" aria-label="Calibrar escala" data-tip="Calibrar escala"><svg class="icon"><use href="#i-calibrate"/></svg></button><button data-tool="distance" aria-label="Distancia" data-tip="Distancia"><svg class="icon"><use href="#i-distance"/></svg></button><button data-tool="area" aria-label="Área rectangular" data-tip="Área rectangular"><svg class="icon"><use href="#i-area"/></svg></button><button data-tool="poly" aria-label="Superficie por polígono" data-tip="Superficie por polígono"><svg class="icon"><use href="#i-poly"/></svg></button><button data-tool="count" aria-label="Conteo" data-tip="Conteo"><svg class="icon"><use href="#i-count"/></svg></button></div><div class="toolgroup clipboard"><button id="copyMark" aria-label="Copiar marca" data-tip="Copiar (Ctrl+C)" disabled><svg class="icon"><use href="#i-copy"/></svg></button><button id="cutMark" aria-label="Cortar marca" data-tip="Cortar (Ctrl+X)" disabled><svg class="icon"><use href="#i-cut"/></svg></button><button id="pasteMark" aria-label="Pegar marca" data-tip="Pegar (Ctrl+V)" disabled><svg class="icon"><use href="#i-paste"/></svg></button><button id="pasteSame" aria-label="Pegar en la misma posición" data-tip="Pegar misma posición (Ctrl+Shift+V)" disabled><svg class="icon"><use href="#i-paste-same"/></svg></button></div><div class="toolgroup utility"><button id="undo" aria-label="Deshacer" data-tip="Deshacer última marca"><svg class="icon"><use href="#i-undo"/></svg></button><button id="redo" aria-label="Rehacer" data-tip="Rehacer (Ctrl+Y)" disabled><svg class="icon" style="transform:scaleX(-1)"><use href="#i-undo"/></svg></button><button id="deleteMark" aria-label="Eliminar marca" data-tip="Eliminar marca seleccionada" disabled><svg class="icon"><use href="#i-delete"/></svg></button><button id="toggleProps" aria-label="Propiedades" data-tip="Propiedades"><svg class="icon"><use href="#i-settings"/></svg></button></div></aside>
+<aside class="properties" id="propsPanel"><div class="props-head"><h2>Propiedades</h2><button id="closeProps" aria-label="Cerrar propiedades">×</button></div><div class="active-tool"><span>HERRAMIENTA ACTIVA</span><strong id="activeName">Seleccionar</strong><p id="activeHint">Seleccioná y arrastrá una marca. Usá copiar, cortar y pegar entre páginas.</p></div><div class="prop"><span>Color de marca</span><input id="color" type="color" value="#bf4936" aria-label="Color de marca"></div><div class="prop"><span>Grosor</span><select id="width"><option value="1">Fino</option><option value="2" selected>Normal</option><option value="4">Grueso</option></select></div><div class="prop stamp-prop"><span>Sello</span><select id="stamp"><option>APROBADO</option><option>OBSERVADO</option><option>REVISAR</option><option>PARA CONSTRUCCIÓN</option></select></div><button id="editSelected" hidden class="edit-selection">Editar marca seleccionada</button><div class="prop draft-prop"><span>Borrador</span><button id="draftDelete">Borrar de este navegador</button></div></aside>
+</main>
+<dialog id="dialog"><form method="dialog" id="form"><h2 id="dialogTitle"></h2><p id="dialogHelp"></p><input id="dialogValue" required autocomplete="off"><div class="dialog-buttons"><button value="ok" class="accent">Confirmar</button><button value="cancel" formnovalidate>Cancelar</button></div></form></dialog>
+<dialog id="markDialog"><form method="dialog" id="markForm"><h2>Editar marca</h2><label>Texto<input id="editText" maxlength="10000"></label><label>Color<input id="editColor" type="color"></label><label>Grosor<input id="editWidth" type="number" min="1" max="20" step=".5" required></label><label>Tamaño del texto<input id="editFont" type="number" min="6" max="72" step="1" required></label><label>Opacidad (%)<input id="editOpacity" type="number" min="10" max="100" step="1" required></label><div class="dialog-buttons"><button value="ok" class="accent">Aplicar</button><button value="cancel" formnovalidate>Cancelar</button></div></form></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+<div class="manual-header">
+<div class="manual-brand"><svg class="icon"><use href="#i-help"/></svg><div><h2 id="helpTitle">Manual de usuario</h2><span>BIMTEKS PDF Studio · V7.0 RC</span></div></div>
+<div class="manual-actions"><button id="helpPrint" title="Imprimir o guardar el manual como PDF"><svg class="icon"><use href="#i-print"/></svg><span>Imprimir manual</span></button><button id="helpClose" aria-label="Cerrar manual">×</button></div>
+</div>
+<div class="manual-layout"><aside class="manual-nav"><label for="helpSearch">Buscar en el manual</label><input id="helpSearch" placeholder="Ej. escala, copiar…" type="search" autocomplete="off"><nav id="helpNav" aria-label="Capítulos del manual"></nav></aside>
+<div class="manual-content" id="helpContent">
+<section id="m-start" data-title="Primeros pasos"><h3>Primeros pasos</h3><p>PDF Studio es un visor y editor de anotaciones orientado a revisar documentación técnica y planos. Trabaja sobre una copia en memoria; el archivo original no se modifica.</p>
+<ol class="steps"><li><strong>Abrí un PDF.</strong> Usá <b>Abrir</b>, o arrastrá el archivo al área central. También podés practicar con <b>Probar plano de ejemplo</b> desde la pantalla inicial.</li><li><strong>Elegí la página.</strong> Hacé clic en las miniaturas del explorador o utilizá los controles de página de la barra superior.</li><li><strong>Seleccioná la herramienta.</strong> La botonera vertical de la derecha reúne anotaciones, dibujo, medición y edición. Pasá el mouse sobre un ícono para conocer su nombre.</li><li><strong>Exportá tu trabajo.</strong> Descargá el PDF con las marcas incorporadas antes de cerrar o cambiar de documento.</li></ol>
+<div class="manual-callout"><b>Importante:</b> la app guarda un borrador automático en este navegador. Si cerrás o recargás, al volver podés elegir <b>Recuperar</b>. Hay un solo borrador: abrir otro documento lo reemplaza tras confirmar. Guardá un proyecto editable para trasladarlo a otro equipo o conservar varias revisiones. Los archivos de más de 200 MB no se guardan.</div></section>
+<section id="m-project" data-title="Proyectos editables (V7)"><h3>Guardar y recuperar proyectos</h3><p>Elegí <b>Guardar proyecto</b> para descargar un archivo .bimteks-pdf con los PDF originales, marcas editables, escalas, orden y rotación de hojas. Guardalo en una ubicación autorizada. <b>Abrir proyecto</b> recupera ese archivo en otro equipo. No confundas el proyecto editable con Exportar PDF, que aplana las marcas. Límite de 200 MB de PDF originales; el JSON empaquetado ocupa más. No incluye el historial de deshacer.</p><p>Para editar una marca, seleccionala, abrí Propiedades y pulsá Editar marca seleccionada. Podés modificar texto cuando corresponde, color, grosor, opacidad y tamaño de letra. Ctrl+Z deshace las marcas, rotación y la calibración de la hoja; Ctrl+Y o Ctrl+Shift+Z rehace. El historial es por hoja y temporal; reordenar o eliminar páginas no se incluye.</p></section>
+<section id="m-view" data-title="Navegación y zoom"><h3>Navegación y zoom</h3><p>El centro de la ventana está reservado para el PDF. El explorador de páginas puede plegarse y el panel de propiedades se abre cuando lo necesitás.</p>
+<div class="manual-table"><table><thead><tr><th>Control</th><th>Acción</th></tr></thead><tbody>
+<tr><td>Rueda hacia arriba / abajo</td><td>Acercar / alejar el plano, tomando como referencia el punto del cursor.</td></tr>
+<tr><td>Rueda presionada + arrastrar</td><td>Desplazar la vista sin modificar marcas (Pan).</td></tr>
+<tr><td><kbd>Shift</kbd> + rueda</td><td>Desplazamiento horizontal.</td></tr><tr><td><kbd>Alt</kbd> + rueda</td><td>Desplazamiento vertical.</td></tr>
+<tr><td><svg class="icon"><use href="#i-fit"/></svg> Ajustar</td><td>Encajar la página completa en el espacio disponible.</td></tr>
+<tr><td><svg class="icon"><use href="#i-panel"/></svg> Explorador</td><td>Mostrar u ocultar la columna de miniaturas.</td></tr>
+<tr><td><svg class="icon"><use href="#i-search"/></svg> Buscar</td><td>Escribir texto y pulsar Enter para localizar la siguiente página que lo contiene. Funciona con texto seleccionable, no con escaneos sin OCR.</td></tr></tbody></table></div></section>
+<section id="m-mark" data-title="Anotaciones y dibujo"><h3>Anotaciones y dibujo</h3><p>Elegí el ícono correspondiente. En <svg class="icon inline-icon"><use href="#i-settings"/></svg> <b>Propiedades</b> podés definir el color y grosor antes de crear una marca, o seleccionar el texto del sello.</p>
+<div class="manual-table"><table><thead><tr><th>Herramienta</th><th>Cómo usarla</th></tr></thead><tbody>
+<tr><td><svg class="icon"><use href="#i-text"/></svg> Texto / nota</td><td>Hacé clic en el plano, ingresá el comentario y confirmá.</td></tr>
+<tr><td><svg class="icon"><use href="#i-pen"/></svg> Dibujo libre</td><td>Presioná el botón izquierdo y dibujá.</td></tr>
+<tr><td><svg class="icon"><use href="#i-highlight"/></svg> Resaltar</td><td>Arrastrá para definir una zona rectangular translúcida.</td></tr>
+<tr><td><svg class="icon"><use href="#i-stamp"/></svg> Sello</td><td>Elegí el tipo (Aprobado, Observado, Revisar o Para construcción) y hacé clic donde quieras colocarlo.</td></tr>
+<tr><td><svg class="icon"><use href="#i-line"/></svg> Línea</td><td>Arrastrá entre los extremos.</td></tr>
+<tr><td><svg class="icon"><use href="#i-arrow"/></svg> Flecha</td><td>Arrastrá desde el inicio hasta la punta.</td></tr>
+<tr><td><svg class="icon"><use href="#i-rect"/></svg> Rectángulo</td><td>Arrastrá desde una esquina a la opuesta.</td></tr>
+<tr><td><svg class="icon"><use href="#i-ellipse"/></svg> Elipse</td><td>Arrastrá para definir el cuadro que la contiene.</td></tr></tbody></table></div>
+<p>Las marcas son elementos de revisión independientes mientras el documento está abierto. El texto original del PDF no se modifica.</p></section>
+<section id="m-edit" data-title="Mover, copiar y pegar"><h3>Mover, copiar y pegar marcas</h3><ol class="steps"><li>Elegí <svg class="icon inline-icon"><use href="#i-cursor"/></svg> <b>Seleccionar</b>.</li><li>Hacé clic en la marca. El contorno de selección señala el elemento activo.</li><li>Mantené presionado el botón izquierdo y arrastrá la marca para moverla.</li><li>Usá los controles de edición de la barra lateral o el menú contextual (clic derecho sobre el plano).</li></ol>
+<div class="manual-table"><table><thead><tr><th>Acción</th><th>Atajo</th><th>Resultado</th></tr></thead><tbody>
+<tr><td><svg class="icon"><use href="#i-copy"/></svg> Copiar</td><td><kbd>Ctrl+C</kbd></td><td>Guarda una copia de la marca seleccionada en el portapapeles interno.</td></tr>
+<tr><td><svg class="icon"><use href="#i-cut"/></svg> Cortar</td><td><kbd>Ctrl+X</kbd></td><td>Quita la marca de la hoja y la guarda en el portapapeles.</td></tr>
+<tr><td><svg class="icon"><use href="#i-paste"/></svg> Pegar</td><td><kbd>Ctrl+V</kbd></td><td>Pega en la hoja activa; una copia en la misma hoja se desplaza ligeramente.</td></tr>
+<tr><td><svg class="icon"><use href="#i-paste-same"/></svg> Pegar misma posición</td><td><kbd>Ctrl+Shift+V</kbd></td><td>Conserva la posición desde la esquina superior izquierda, en unidades del PDF.</td></tr>
+<tr><td><svg class="icon"><use href="#i-undo"/></svg> Deshacer</td><td><kbd>Ctrl+Z</kbd></td><td>Revierte el último cambio de marcas de la hoja activa.</td></tr>
+<tr><td><svg class="icon"><use href="#i-delete"/></svg> Eliminar</td><td><kbd>Supr</kbd></td><td>Elimina la marca seleccionada.</td></tr></tbody></table></div>
+<div class="manual-callout"><b>Ejemplo de revisión de planos:</b> colocá una flecha en la página 1, seleccionala y copiá con Ctrl+C. Pasá a la página 2 y usá Ctrl+Shift+V. Si ambas hojas tienen igual formato y orientación, quedará en el mismo lugar. En hojas distintas, verificá que la posición siga siendo pertinente.</div></section>
+<section id="m-measure" data-title="Escalas, medición y conteo"><h3>Escalas, medición y conteo</h3><p>Para medir un plano, calibrá primero la escala de esa página usando una distancia real conocida. La calibración es independiente para cada hoja; puede variar aunque dos planos parezcan iguales.</p>
+<ol class="steps"><li>Elegí <svg class="icon inline-icon"><use href="#i-calibrate"/></svg> <b>Calibrar escala</b>.</li><li>Trazá una línea entre dos puntos de una cota conocida, por ejemplo los extremos de una distancia de 8,00 m.</li><li>Ingresá el valor real en metros (8 o 8,00) y confirmá. La barra inferior mostrará la escala aproximada, por ejemplo 1:100: usala para comprobar que coincida con el rótulo.</li><li>Elegí la herramienta de medición deseada.</li></ol>
+<div class="manual-table"><table><thead><tr><th>Herramienta</th><th>Procedimiento</th><th>Resultado</th></tr></thead><tbody>
+<tr><td><svg class="icon"><use href="#i-distance"/></svg> Distancia</td><td>Arrastrá de un punto a otro.</td><td>Longitud en metros.</td></tr>
+<tr><td><svg class="icon"><use href="#i-area"/></svg> Área rectangular</td><td>Arrastrá de una esquina a la opuesta.</td><td>Superficie rectangular en m².</td></tr>
+<tr><td><svg class="icon"><use href="#i-poly"/></svg> Superficie por polígono</td><td>Hacé clic en cada vértice. Cerrá con doble clic, <kbd>Enter</kbd> o sobre el primer punto. <kbd>Ctrl+Z</kbd> quita el último vértice y <kbd>Esc</kbd> cancela.</td><td>Superficie en m² de locales en L o de forma irregular.</td></tr>
+<tr><td><svg class="icon"><use href="#i-count"/></svg> Conteo</td><td>Hacé clic en cada objeto que quieras contar.</td><td>Marca numerada por elemento.</td></tr></tbody></table></div>
+<div class="manual-callout"><b>Control técnico:</b> verificá una segunda cota conocida antes de usar una medición para cómputos, presupuestos o decisiones de obra. La app no corrige deformaciones de escaneos. Si recalibrás una hoja, sus medidas se recalculan. Una medida copiada toma la escala de la hoja de destino; si esa hoja no está calibrada, muestra “Sin escala”.</div></section>
+<section id="m-pages" data-title="Organizar páginas y archivos"><h3>Organizar páginas y archivos</h3><p>Desde el explorador podés gestionar el documento sin modificar el PDF de origen.</p>
+<div class="manual-table"><table><thead><tr><th>Control</th><th>Acción</th></tr></thead><tbody>
+<tr><td><svg class="icon"><use href="#i-merge"/></svg> Unir PDF</td><td>Agrega las páginas de otro u otros documentos al final.</td></tr>
+<tr><td><svg class="icon"><use href="#i-up"/></svg> / <svg class="icon"><use href="#i-down"/></svg> Reordenar</td><td>Mueve la página activa una posición hacia arriba o hacia abajo.</td></tr>
+<tr><td><svg class="icon"><use href="#i-rotate"/></svg> Rotar</td><td>Gira la hoja 90° en sentido horario.</td></tr>
+<tr><td><svg class="icon"><use href="#i-delete"/></svg> Eliminar página</td><td>Quita la hoja activa del documento de trabajo previa confirmación.</td></tr>
+<tr><td><svg class="icon"><use href="#i-download"/></svg> Extraer página</td><td>Exporta la página activa como PDF independiente, incluidas sus marcas.</td></tr>
+</tbody></table></div><p>Seleccioná las páginas mediante las miniaturas. Los cambios de organización se reflejan en la siguiente exportación. Verificá el orden antes de exportar.</p></section>
+<section id="m-export" data-title="Observaciones y exportación"><h3>Observaciones y exportación</h3><p><b>Observaciones</b> muestra la lista de marcas por página. Hacé clic en una entrada para navegar a su hoja. Usá el ícono de descarga de ese panel para generar un CSV con página, tipo de marca, texto y color.</p>
+<ol class="steps"><li>Pulsá <b>Exportar PDF</b> en la barra superior.</li><li>El archivo resultante se descarga en tu equipo con las marcas visibles incorporadas.</li><li>Volvé a abrir ese PDF para revisar el resultado y confirmar que todas las páginas y observaciones estén presentes.</li></ol>
+<div class="manual-callout"><b>Exportación:</b> el contenido original del PDF se conserva como base. Las marcas se incorporan como una capa gráfica aplanada; si volvés a abrir el PDF exportado, esas marcas anteriores no se pueden seleccionar como objetos de PDF Studio. No borra de forma segura información confidencial.</div></section>
+<section id="m-shortcuts" data-title="Atajos rápidos"><h3>Atajos rápidos</h3><div class="shortcut-grid">
+<div><kbd>Ctrl+C</kbd><span>Copiar</span></div><div><kbd>Ctrl+X</kbd><span>Cortar</span></div><div><kbd>Ctrl+V</kbd><span>Pegar</span></div><div><kbd>Ctrl+Shift+V</kbd><span>Pegar misma posición</span></div><div><kbd>Ctrl+Z</kbd><span>Deshacer marcas</span></div><div><kbd>Supr</kbd><span>Eliminar marca seleccionada</span></div><div><kbd>Esc</kbd><span>Volver a seleccionar</span></div><div><kbd>Enter</kbd><span>Cerrar polígono o confirmar</span></div><div><kbd>F1</kbd><span>Abrir el manual</span></div></div>
+<p>En Mac, podés usar Command en lugar de Ctrl para los atajos de edición.</p></section>
+<section id="m-limit" data-title="Alcance y privacidad"><h3>Alcance y privacidad</h3><ul><li>Los documentos se procesan en el navegador. La aplicación necesita Internet para cargar las bibliotecas PDF, pero no incorpora un servidor propio de almacenamiento de documentos.</li><li>No hay reconocimiento OCR, modificación de texto original, firma digital certificada, comparación automática de planos ni colaboración remota. Hay un único borrador por navegador.</li><li>PDF protegidos o muy pesados pueden no abrirse o exportarse correctamente.</li><li>Las mediciones son una ayuda de revisión. No sustituyen un cómputo de obra verificado ni una documentación contractual aprobada.</li></ul></section>
+<section id="m-terms" data-title="Términos de uso y aviso legal"><h3>Términos de uso y aviso legal</h3>
+<div class="manual-callout"><b>V7.0 · Candidata a publicación.</b> Documento preliminar preparado el 23 de diciembre de 2026. Correo público de contacto y datos del responsable pendientes de confirmar. Requiere revisión antes de la difusión pública.</div>
+<h4>1. Identificación y servicio</h4><p>BIMTEKS PDF Studio es una herramienta web independiente para visualizar, anotar, medir y organizar documentos PDF. La versión actual se ofrece sin costo previsto, sin cuentas ni pagos. El titular o responsable definitivo del servicio y su medio de contacto se informarán antes del lanzamiento.</p>
+<h4>2. Uso permitido</h4><p>La aplicación está destinada a actividades legítimas de revisión documental. Usá únicamente archivos sobre los cuales tengas autorización suficiente para acceder, modificar y compartir. No la uses para vulnerar derechos de autor, confidencialidad, datos personales, restricciones de acceso o la legislación aplicable.</p>
+<h4>3. Archivos y propiedad intelectual</h4><p>Tus archivos siguen perteneciendo a sus respectivos titulares. La aplicación no reclama su propiedad ni una autorización para reutilizarlos. BIMTEKS no está afiliado ni patrocinado por Adobe, Bluebeam, Mozilla o los autores de pdf-lib. Las bibliotecas externas mantienen sus licencias respectivas. La marca y el logo BIMTEKS se utilizan con autorización de su responsable; no se afirma que estén registrados.</p>
+<h4>4. Límites técnicos</h4><p>La aplicación es una ayuda de revisión y no sustituye la intervención de profesionales habilitados. Verificá cotas, escalas, cantidades y planos antes de usarlos en cómputos, presupuestos, especificaciones o decisiones de obra. La exportación no es una firma digital certificada ni un mecanismo de redacción segura. Al modificar documentos firmados, sus firmas pueden perder validez. Conservá siempre el archivo original y una copia de tus resultados.</p>
+<h4>5. Disponibilidad y responsabilidad</h4><p>Esta versión es una candidata en evaluación. Puede mostrar errores o incompatibilidades y no garantiza disponibilidad continua ni resultados libres de errores. La responsabilidad se rige por la normativa aplicable; ninguna cláusula limita derechos irrenunciables de usuarios o consumidores ni excluye responsabilidades que legalmente no puedan excluirse.</p>
+<h4>6. Consultas y normativa</h4><p>Contacto del responsable: <b>pendiente de definir antes de publicar.</b> La redacción toma como referencia Argentina, incluyendo las leyes 11.723, 22.362, 24.240 y 25.326, sin perjuicio de las normas imperativas que correspondan a cada usuario.</p>
+</section>
+<section id="m-privacy" data-title="Política de privacidad"><h3>Política de privacidad</h3>
+<div class="manual-callout"><b>Aviso preliminar.</b> La aplicación actual es una compilación estática local; el responsable y su contacto público quedan pendientes de completar antes de publicarla.</div>
+<h4>1. Documentos y anotaciones</h4><p>Cuando seleccionás un PDF, su contenido y las anotaciones se procesan en el navegador. El código de esta versión no envía los archivos a un servidor de BIMTEKS ni contiene un sistema de cuentas, base de datos en línea ni formulario de recolección de datos. Para que no pierdas el trabajo, la app guarda en el almacenamiento local de este navegador (IndexedDB) una copia del PDF abierto, sus marcas y sus escalas, a partir de la primera modificación. Esa copia queda en el equipo hasta que la borres, abras otro documento o elimines los datos del sitio. En una computadora compartida, borrala al terminar desde <b>Propiedades &gt; Borrar de este navegador</b>.</p>
+<h4>2. Conexiones y terceros</h4><p>La aplicación requiere conexión a Internet para obtener PDF.js, pdf-lib y recursos técnicos asociados desde jsDelivr. Si se aloja en Netlify, el navegador también solicita los archivos del sitio a ese proveedor. Esas solicitudes pueden incluir datos técnicos como dirección IP, navegador, fecha y ruta de acceso; los proveedores aplican sus propias políticas y medidas. Pueden existir tratamientos o transferencias internacionales. Consultá <a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener noreferrer">Privacidad de jsDelivr</a> y <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Privacidad de Netlify</a>.</p>
+<h4>3. Analítica y cookies</h4><p>El código de BIMTEKS PDF Studio V7.0 no integra publicidad, herramientas de analítica ni cookies propias. Los mecanismos del alojamiento y la CDN pueden cambiar; sus configuraciones deberán verificarse antes del lanzamiento. No se autoriza la incorporación de seguimiento adicional sin actualizar este aviso.</p>
+<h4>4. Conservación y seguridad</h4><p>La app no conserva documentos en servidores propios; el borrador queda solamente en tu navegador, sin cifrado propio. Los archivos exportados se almacenan donde decida el usuario. El navegador, sistema operativo y proveedores de infraestructura pueden conservar información técnica según su configuración. El procesamiento local reduce la necesidad de transferir documentos, pero no garantiza seguridad absoluta. Para documentos hospitalarios, sensibles o sujetos a secreto profesional, utilizá únicamente entornos autorizados y revisados por tu organización.</p>
+<h4>5. Derechos de las personas</h4><p>Según corresponda, podés solicitar acceso, rectificación, actualización o supresión de tus datos en conformidad con la Ley argentina 25.326. Contacto del responsable: <b>pendiente de definir antes de publicar.</b> La <a href="https://www.argentina.gob.ar/aaip/datospersonales/derechos" target="_blank" rel="noopener noreferrer">Agencia de Acceso a la Información Pública</a> proporciona información y vías de reclamo sobre estos derechos.</p>
+</section>
+<section id="m-about" data-title="Acerca de BIMTEKS y licencias"><h3>Acerca de BIMTEKS y licencias</h3><p><b>BIMTEKS PDF Studio V7.0 RC</b> · Editor independiente de revisión técnica. Versión preliminar del 28/12/2026, preparada para pruebas privadas.</p>
+<div class="manual-table"><table><thead><tr><th>Componente</th><th>Versión</th><th>Licencia y fuente</th></tr></thead><tbody><tr><td>PDF.js — Mozilla y colaboradores</td><td>6.5.438</td><td>Apache-2.0 · <a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener noreferrer">Proyecto</a> · <a href="https://github.com/mozilla/pdf.js/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">Licencia de origen</a></td></tr><tr><td>pdf-lib — Andrew Dillon</td><td>1.17.1</td><td>MIT · <a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener noreferrer">Proyecto</a> · <a href="https://github.com/Hopding/pdf-lib/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer">Licencia de origen</a></td></tr></tbody></table></div>
+<p>La aplicación no redistribuye los archivos JavaScript de estas bibliotecas en su ZIP: el navegador los obtiene de la CDN en versiones fijadas. Sus respectivos autores conservan titularidad y avisos. Si se incluyen copias locales en una versión futura, deben preservarse las licencias y los avisos originales de todos los componentes incorporados.</p>
+<details class="license-detail"><summary>Apache License 2.0 — texto de referencia</summary><pre>Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+</pre></details>
+<details class="license-detail"><summary>MIT License — pdf-lib</summary><pre>MIT License
+
+Copyright (c) 2019 Andrew Dillon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+<div class="manual-callout"><b>Estado de lanzamiento:</b> marca y logo autorizados por su responsable; búsqueda registral todavía no realizada. Contacto legal y de privacidad pendiente. El cambio de versión de PDF.js requiere una prueba de compatibilidad real en navegador antes de publicar. No se certifica cumplimiento jurídico ni ausencia de vulnerabilidades.</div></section>
+<p class="manual-empty" id="helpNoResults" hidden>No se encontraron capítulos que coincidan con tu búsqueda.</p>
+</div></div>
+<footer class="manual-footer"><span>Ayuda contextual · consultá los íconos de la barra lateral</span><button id="helpDone" class="accent">Volver al documento</button></footer>
+</dialog>
+</body></html>
